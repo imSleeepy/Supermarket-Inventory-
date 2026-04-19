@@ -1,0 +1,50 @@
+﻿@{
+    Layout = "_LayoutTest";
+}
+
+@model SuperMarketInventory.Models.Stock
+
+<h2>Edit Product</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <!-- ROW 1 -->
+    <div class="form-row">
+        <div>
+            <label>Product</label>
+            <input asp-for="Product" />
+        </div>
+
+        <div>
+            <label>Quantity</label>
+            <input asp-for="Quantity" />
+        </div>
+
+        <div>
+            <label>Price</label>
+            <input asp-for="Price" />
+        </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="form-row">
+        <div>
+            <label>Category</label>
+            <input asp-for="Category" />
+        </div>
+
+        <div>
+            <label>Expiry</label>
+            <input asp-for="Expiry" type="date" />
+        </div>
+
+        <div>
+            <label>Factory</label>
+            <input asp-for="Factory" />
+        </div>
+    </div>
+
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,52 @@
+﻿@model SuperMarketInventory.Models.ViewModels.RegisterUserViewModel
+
+@{
+    Layout = "_LayoutTest";
+}
+
+<h2>Register User</h2>
+
+@foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+{
+    <div class="text-danger">@error.ErrorMessage</div>
+}
+
+
+<form asp-action="Create" method="post">
+
+    <!-- ROW 1 -->
+    <div class="form-row">
+        <div>
+            <label>Full Name</label>
+            <input asp-for="FullName" />
+        </div>
+
+        <div>
+            <label>Email</label>
+            <input asp-for="Email" />
+        </div>
+
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="form-row">
+        <div>
+            <label>Password</label>
+            <input asp-for="Password" type="password" />
+        </div>
+
+        <div>
+            <label>Role</label>
+            <select asp-for="Role">
+                <option value="Admin">Admin</option>
+                <option value="StockHandler">Stock Handler</option>
+                <option value="StockManager">Stock Manager</option>
+                <option value="Analyst">Analyst</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit">Register</button>
+    <button type="button" onclick="window.location.href='/Users/Index'">Cancel</button>
+
+</form>

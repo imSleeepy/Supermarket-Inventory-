@@ -1,0 +1,68 @@
+﻿@{
+    Layout = "_LayoutTest";
+}
+
+
+@* To access the whole data table *@
+@model IEnumerable<SuperMarketInventory.Models.Stock>
+
+<h2>Inventory List</h2>
+
+<input type="text" id="searchBox" placeholder="Search..." />
+
+<button type="button" id="refreshBtn">Refresh</button>
+
+
+<div id="tableContainer">
+    <partial name="_StockTable" model="Model" />
+</div>
+
+<script>
+    // REAL-TIME SEARCH
+    document.getElementById("searchBox").addEventListener("input", function () {
+        var searchValue = this.value;
+
+        fetch('/Stock?searchString=' + searchValue + '&isPartial=true')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("tableContainer").innerHTML = data;
+            });
+    });
+
+    // REFRESH BUTTON
+    document.getElementById("refreshBtn").addEventListener("click", function () {
+
+        // clear search box
+        document.getElementById("searchBox").value = "";
+
+        // reload full table
+        fetch('/Stock?isPartial=true')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("tableContainer").innerHTML = data;
+            });
+    });
+
+    // DELETE FUNCTION
+    function confirmDelete(id, product, quantity, price){
+        Swal.fire({
+            title: 'Are you sure?',
+            html: `
+            <p><strong>Product:</strong>${product}</p>
+            <p><strong>Quantity:</strong>${quantity}</p>
+            <p><strong>Price:</strong>${price}</p>
+            `,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+                window.location.href = '/Stock/DeleteConfirmed/' + id;
+            }
+
+        })
+    }
+</script>
+

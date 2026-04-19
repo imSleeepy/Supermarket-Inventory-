@@ -1,0 +1,80 @@
+﻿@model IEnumerable<SuperMarketInventory.Models.ViewModels.UserViewModel>
+
+@{
+    Layout = "_LayoutTest";
+}
+
+<h2>User Management</h2>
+
+<!-- 🔍 SEARCH + FILTER -->
+<form method="get">
+    <input type="text" name="searchString" placeholder="Search users..." value="@ViewBag.SearchString" />
+
+    <select name="roleFilter">
+        <option value="">All Roles</option>
+        <option value="Admin">Admin</option>
+        <option value="StockHandler">Stock Handler</option>
+        <option value="StockManager">Stock Manager</option>
+        <option value="Analyst">Analyst</option>
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+<br />
+
+<a href="/Users/Create">
+    <button>Register User</button>
+</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@user.Role</td>
+
+                <td>
+                    <button onclick="window.location.href='/Users/Edit/@user.Id'">
+                        Edit
+                    </button>
+
+                    <button onclick="confirmDelete('@user.Id', '@user.FullName')">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- ✅ SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    function confirmDelete(id, name) {
+        Swal.fire({
+            title: 'Are you sure?',
+            html: `<b>${name}</b> will be deleted`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, Delete',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = '/Users/Delete/' + id;
+            }
+        });
+    }
+</script>

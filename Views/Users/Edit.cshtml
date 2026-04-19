@@ -1,0 +1,43 @@
+﻿@model SuperMarketInventory.Models.ViewModels.EditUserViewModel
+
+@{
+    Layout = "_LayoutTest";
+}
+
+<h2>Edit User</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <!-- ROW 1 -->
+    <div class="form-row">
+        <div>
+            <label>Full Name</label>
+            <input asp-for="FullName" />
+        </div>
+
+        <div>
+            <label>Email</label>
+            <input asp-for="Email" />
+        </div>
+
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="form-row">
+        <div>
+            <label>Role</label>
+            <select asp-for="Role">
+                <option value="Admin">Admin</option>
+                <option value="StockHandler">Stock Handler</option>
+                <option value="StockManager">Stock Manager</option>
+                <option value="Analyst">Analyst</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit">Save Changes</button>
+    <button type="button" onclick="window.location.href='/Users/Index'">Cancel</button>
+
+</form>

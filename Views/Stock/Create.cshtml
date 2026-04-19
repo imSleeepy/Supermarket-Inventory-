@@ -1,0 +1,87 @@
+﻿@{
+    Layout = "_LayoutTest";
+}
+
+@model SuperMarketInventory.Models.StockDraft
+
+<h2>Add Product</h2>
+
+<form asp-action="AddDraft" method="post">
+
+    <!-- ROW 1 -->
+    <div class="form-row">
+        <div>
+            <label>Product</label>
+            <input asp-for="Product" />
+        </div>
+
+        <div>
+            <label>Quantity</label>
+            <input asp-for="Quantity" />
+        </div>
+
+        <div>
+            <label>Price</label>
+            <input asp-for="Price" />
+        </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="form-row">
+        <div>
+            <label>Category</label>
+            <input asp-for="Category" />
+        </div>
+
+        <div>
+            <label>Expiry</label>
+            <input asp-for="Expiry" type="date" />
+        </div>
+
+        <div>
+            <label>Factory</label>
+            <input asp-for="Factory" />
+        </div>
+    </div>
+
+    <button type="submit">Add</button>
+    <button type="reset">Cancel</button>
+
+</form>
+
+<h3>Draft Items</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Expiry</th>
+            <th>Factory</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in ViewBag.Drafts)
+        {
+            <tr>
+                <td>@item.Product</td>
+                <td>@item.Quantity</td>
+                <td>@item.Price</td>
+                <td>@item.Category</td>
+                <td>@item.Expiry.ToShortDateString()</td>
+                <td>@item.Factory</td>
+                <td>
+                    <a href="/Stock/DeleteDraft/@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<form asp-action="SubmitAll" method="post">
+    <button type="submit">Submit All</button>
+</form>

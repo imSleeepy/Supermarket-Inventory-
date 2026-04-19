@@ -1,0 +1,114 @@
+﻿@functions {
+    public string GetRowClass(SuperMarketInventory.Models.Stock item)
+    {
+        if (item.Status == "Expired") return "row-expired";
+        if (item.Status == "No Stock") return "row-nostock";
+        if (item.Status == "Low Stock") return "row-low";
+        return "row-ok";
+    }
+}
+
+@functions {
+    public string GetBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Expired" => "badge-expired",
+            "No Stock" => "badge-nostock",
+            "Low Stock" => "badge-low",
+            _ => "badge-ok"
+        };
+    }
+}
+
+
+@model IEnumerable<SuperMarketInventory.Models.Stock>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Product
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=product&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=product&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Quantity
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=quantity&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=quantity&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Price
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=price&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=price&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Category
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=category&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=category&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Status
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=status&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=status&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Factory
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=factory&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=factory&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Handler
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=handler&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=handler&sortDirection=desc">↓</a>
+            </th>
+
+            <th>
+                Expiry
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=expiry&sortDirection=asc">↑</a>
+                <a href="/Stock?searchString=@Context.Request.Query["searchString"]&sortField=expiry&sortDirection=desc">↓</a>
+            </th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr class="@GetRowClass(item)">
+                <td>@item.Product</td>
+                <td>@item.Quantity</td>
+                <td>@item.Price</td>
+                <td>@item.Category</td>
+                <td>
+                    <span class="badge @GetBadgeClass(item.Status)">
+                        @item.Status
+                    </span>
+                </td>
+
+                <td>@item.Factory</td>
+                <td>@item.Handler</td>
+                <td>@item.Expiry.ToShortDateString()</td>
+
+                <td>
+                    <button onclick="window.location.href='/Stock/Edit/@item.Id'">
+                        Edit
+                    </button>
+
+                </td>
+
+                <td>
+                    <button onclick="confirmDelete(@item.Id, '@item.Product', @item.Quantity, @item.Price)">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
